@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Token Radar — the protocols with no token yet, ranked</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app" aria-busy="true">
+  <header class="top">
+    <div class="brand">
+      <span class="blip" aria-hidden="true"></span>
+      <div>
+        <h1>Pre-Token Radar</h1>
+        <p class="sub" id="stamp">reading the sealed snapshot…</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Views">
+      <button class="tab is-on" data-view="board" type="button">Board</button>
+      <button class="tab" data-view="live" type="button">Already trading</button>
+      <button class="tab" data-view="method" type="button">Model &amp; method</button>
+    </nav>
+  </header>
+
+  <section class="controls" id="controls" aria-label="Filters">
+    <label class="ctl grow"><span>Search</span>
+      <input id="q" type="search" placeholder="protocol, category or chain" autocomplete="off"></label>
+    <label class="ctl"><span>Category</span><select id="cat"></select></label>
+    <label class="ctl"><span>Chain</span><select id="chain"></select></label>
+    <label class="ctl"><span>Floor</span>
+      <select id="floor">
+        <option value="0">any TVL</option>
+        <option value="50000000">$50M and up</option>
+        <option value="250000000">$250M and up</option>
+        <option value="1000000000">$1B and up</option>
+      </select></label>
+    <label class="ctl"><span>Sort</span>
+      <select id="sort">
+        <option value="rank">model rank</option>
+        <option value="tvl">TVL</option>
+        <option value="growth">7-day change</option>
+        <option value="age">newest first</option>
+        <option value="chains">chain count</option>
+      </select></label>
+    <p class="count" id="count"></p>
+  </section>
+
+  <main class="layout">
+    <section class="board-wrap">
+      <table class="board" id="board">
+        <thead>
+          <tr>
+            <th class="num">#</th><th>Protocol</th><th>Category</th><th class="num">Chains</th>
+            <th class="num">TVL</th><th class="num">7d</th><th class="num">Implied</th><th>Watch-outs</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden>No protocol matches those filters. Widen the floor or clear the search.</p>
+    </section>
+
+    <aside class="detail" id="detail" aria-live="polite">
+      <p class="detail-hint">Pick a row to see how the model scored it and the farm plan it earns.</p>
+    </aside>
+  </main>
+
+  <section class="method" id="method" hidden></section>
+
+  <footer class="foot">
+    <p id="source-line"></p>
+    <p>Every figure is the snapshot's own. The score, the rank and the plan are this entry's, computed by <code>lib/model.ts</code> from those figures alone: no name is special-cased.</p>
+  </footer>
+</div>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
